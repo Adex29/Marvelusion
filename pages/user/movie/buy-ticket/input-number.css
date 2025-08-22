@@ -1,0 +1,104 @@
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.number-input-container {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 48px auto 48px;
+}
+.number-input-container input[type="button"] {
+    position: relative;
+    height: 100%;
+    margin-top: 32px;
+    padding: 5px 16px;
+    color: #fff;
+    font-size: 20px;
+    background-color: #fe4141;
+    border: 1px solid #fe4141;
+    border-radius: none;
+    transition: all 0.1s ease-out;
+    cursor: pointer;
+    appearance: none;
+    transform: scale(1);
+    box-sizing: border-box;
+}
+.number-input-container input[type="button"] {
+    margin: 0;
+    /* color: var(--color-black); */
+}
+/* .button-decrement::after {
+    background-image: url("../../../../resources/icons/minus.png");
+    background-size: 17px;
+}
+.button-increment::after {
+    color: #fff;
+    content: "+";
+} */
+.button-decrement {
+    border-right: none;
+}
+.button-increment {
+    border-left: none;
+}
+.number-input-container input[type="button"]:active, input[type="button"]:focus {
+    outline: none;
+}
+.number-input-container input[type="button"]::after {
+    /* content: ""; */
+    position: absolute;
+    opacity: 1;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    transition: inherit;
+    background-position: center;
+    background-repeat: no-repeat;
+    box-sizing: border-box;
+}
+.number-input-container input[type="button"]:disabled::after {
+    opacity: 0.25;
+}
+
+input[type="number"] {
+    appearance: none;
+    position: relative;
+    width: 100%;
+    min-width: 100%;
+    height: 40px;
+    background-color: #fe4141;
+    border: 1px solid #fe4141;
+    color: #fff;
+    font-family: Montserrat;
+    border-left: 1px solid rgba(0, 0, 0, 0);
+    border-right: 1px solid rgba(0, 0, 0, 0);
+    border-radius: none;
+    font-size: 16px;
+    line-height: 24px;
+    text-align: center;
+    transition: all 0.2s ease-out;
+}
+input[type="number"]:focus {
+    outline: none;
+}
+
+@media (hover: hover) {
+    input[type="number"]:hover,
+    .number-input-container input[type="button"]:hover {
+        background-color: #fe8b8b;
+    }
+
+    .number-input-container input[type="button"]:active {
+        background-color: #fee2e2;
+        transform: translateY(1px);
+    }
+}
+
+@media (hover: none) {
+    .number-input-container input[type="button"]:active {
+        background-color: white;
+        transform: translateY(1px);
+    }
+}

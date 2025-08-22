@@ -1,0 +1,339 @@
+
+body {
+    margin: 0;
+    margin-top: 60px;
+}
+.spacer {
+    width: 100%;
+    height: 100px;
+}
+h1{
+    font-family: Montserrat, sans-serif;
+    text-align: center;
+}
+.draft {
+    border: dashed white 1px;
+}
+.reviews {
+    display: grid;
+    place-items: center;
+    /* grid-gap: 1rem; */
+    grid-column-gap: 2rem;
+    grid-row-gap: 2rem;
+    padding: 1rem;
+    max-width: 1600px;
+    margin: 0 auto;
+    font-family: var(--font-sans);
+}
+.review-header {
+    width: 360px;
+    padding: 60px 0;
+    background-color: var(--accent);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    border-radius: 5px;
+    box-shadow: 0px 3px 15px rgba(0, 0, 0, 0.3);
+    box-sizing: border-box;
+}
+.review-header .text {
+    text-align: center;
+    width: 80%;
+   /*  color: #fefefe; */
+}
+.text h1 {
+    font-weight: 800;
+}
+.text p {
+    font-family: var(--mainFont);
+}
+.btn-review{
+    /* background-color: #5cb85c; */
+    padding: 15px 30px;
+    cursor: pointer;
+    border-radius: 5px;
+    background-color: var(--mainColor);
+    color: #fff;
+    outline: inherit;
+    border: none;
+}
+.btn-review:hover {
+    background-color: var(--mainColorHover);
+}
+@media (min-width: 816px) {
+    .reviews {
+        grid-template-columns: repeat(2, 1fr);
+   }
+}
+@media (min-width: 1208px) {
+    .reviews {
+        grid-template-columns: repeat(3, 1fr);
+   }
+   .review-header {
+    grid-row: 1 / span 2; 
+    grid-column: 1 / span 2; 
+    width: 772px;
+    height: 346px;
+   }
+}
+@media (min-width: 1600px) {
+    .reviews {
+        grid-template-columns: repeat(4, 1fr);
+   }
+}
+.review-box {
+    position: relative;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    width: 300px;
+    /* border: solid red 1px; */
+    border-radius: 5px;
+    background-color: #fefefe;
+    box-shadow: 0px 3px 15px rgba(0, 0, 0, 0.3);
+}
+.box-header {
+    display: flex;
+    justify-content: start;
+    align-items: center;
+}
+.user-dp{
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    background-color: #444;
+    background-size: cover;
+}
+.user h4 {
+    font-family: Montserrat, sans-serif;
+    margin: 0;
+    font-size: 16px;
+    margin-left: 25px;
+    margin-bottom: 3px;
+    font-weight: 800;
+}
+.stars {
+    margin-left: 20px;
+}
+.star{
+    margin: 0;
+    font-size: 20px;
+    color: #FD4;
+}
+.red {
+    color: #F62;
+}
+/* .glow {
+    color:#FE7;
+  text-shadow: 0 0 15px rgba(255, 221, 68, .3);
+} */
+.hollow::before{
+    content:'\f006';
+    margin: 0;
+    font-family: FontAwesome;
+}
+.solid::before {
+    content:'\f006';
+    margin: 0;
+    font-family: FontAwesomeSolid;
+}
+.qoutes img {
+    position: absolute;
+    width: 60px;
+    top: 25%;
+    left: 85%;
+    transform: translate(-50%, -50%);
+    opacity: 20%;
+}
+.review-body {
+    font-family: Montserrat, sans-serif;
+}
+
+
+
+/* Add Review */
+.add-review-container {
+    visibility: hidden;
+    position: absolute;
+    left: 50%;
+    top: 40%;
+    transform: translate(-50%, -50%);
+    width: 93%;
+    max-width: 350px;
+    text-align: center;
+    margin: 4% auto;
+    padding: 30px 0;
+    background: var(--mainColor);
+    color: #EEE;
+    border-radius: 5px;
+    border: thin solid #444;
+    transition: all 0.5s ease;
+    opacity: 0;
+}
+
+.header {
+    padding: 0 25px;
+    display: flex;
+    justify-content: end;
+    align-items: start;
+}
+.header button.close {
+    cursor: pointer;
+    border: none;
+    background-color: var(--mainColor);
+    font-size: 30px;
+    font-weight: 100;
+    color: #dedede;
+    transform: translate(15px, -20px);
+}
+
+hr{
+    margin: 20px;
+    border: none;
+    border-bottom: thin solid rgba(255,255,255,.1);
+}
+
+div.title{
+    font-size: 2em;
+}
+
+h1 span{
+    font-weight: 300;
+    color: #Fd4;
+}
+
+div.stars{
+    width: 270px;
+    display: inline-block;
+}
+
+input.star{
+    position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+label.star {
+    float: right;
+    padding: 10px;
+    font-size: 30px;
+    color: #444;
+    transition: all .2s;
+}
+
+input.star:checked ~ label.star:before {
+    font-family: FontAwesomeSolid;
+    content:'\f005';
+    color: #FD4;
+    transition: all .25s;
+}
+
+
+input.star-5:checked ~ label.star:before {
+    color:#FE7;
+    text-shadow: 0 0 20px #952;
+}
+
+input.star-1:checked ~ label.star:before {
+    color: #F62;
+}
+
+label.star:hover{
+    transform: rotate(-15deg) scale(1.3);
+}
+
+label.star:before{
+    content:'\f006';
+    font-family: FontAwesome;
+}
+
+.rev-box{
+    width: 100%;
+    transition: all .25s;
+}
+
+textarea.review{
+    background: #222;
+    border: none;
+    width: 100%;
+    max-width: 100%;
+    height: 100px;
+    padding: 10px;
+    box-sizing: border-box;
+    color: #EEE;
+    min-height: 100px;
+}
+label.review{
+    display: block;
+    transition: opacity .25s;
+}
+
+.stars div {
+    margin-bottom: 30px;
+}
+.stars div h4 {
+    font-family: var(--mainFont);
+    color: #fff;
+}
+.btn-login{
+    padding: 15px 30px;
+    cursor: pointer;
+    border-radius: 5px;
+    background-color: var(--accent);
+    color: #fff;
+    outline: inherit;
+    border: none;
+}
+.btn-login:hover {
+    background-color: var(--accentHover);
+}
+
+
+.btn-submit{
+    /* background-color: #5cb85c; */
+    padding: 15px 30px;
+    cursor: pointer;
+    border-radius: 5px;
+    background-color: var(--mainColor);
+    color: #fff;
+    outline: inherit;
+    border: none;
+}
+.btn-submit:hover {
+    background-color: var(--mainColorHover);
+}
+
+.show {
+    top: 30%;
+    visibility: visible;
+    z-index: 1001;
+    opacity: 1;
+    transition: all 0.5s ease;
+}
+
+.transition {
+    background: rgba(0, 0, 0, 0.5);
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    transition: 0.5s;
+    z-index: 10;
+    opacity: 0;
+    visibility: hidden;
+}
+
+.page-mask {
+    opacity: 1000;
+    visibility: visible;
+  }
+
+.redbt {
+    background-color: var(--accent);
+    color: #fff;
+}
+.redbt:hover {
+    background-color: var(--accentHover);
+}

@@ -1,0 +1,455 @@
+:root {
+    --available: #c3b1a3;
+    --taken: #666;
+}
+/* * {
+    border: solid red 1px;
+} */
+/* body, html{
+    display: flex;
+    justify-content: center;
+    border: none;
+
+} */
+h1, h2, h3, h4, h5{
+    font-family: 'Montserrat', sans-serif;
+    margin: 0px;
+}
+h1 {
+    font-size: 36px;
+    font-weight: 400;
+}
+h2#total, h2#rate {
+    font-size: 36px;
+    font-weight: 400;
+    color: #000;
+}
+h3.ticket {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--accent);
+}
+.btn-unset{
+    background: none;
+    color: inherit;
+    border: none;
+    padding: 0;
+    font: inherit;
+    cursor: pointer;
+    outline: inherit;
+}
+
+.ticket-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    max-width: 1000px;
+    max-height: 100vh;
+    padding: 60px 30px 30px 30px;
+}
+.modal2 {
+    visibility: hidden;
+    opacity: 0;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 5px 30px rgba(0, 0, 0, .3);
+    transition: 0.5s;
+    z-index: 100;
+}
+.modal2 button.close {
+    position: absolute;
+    top: 2%;
+    left: 0%;
+    cursor: pointer;
+    border: none;
+    background-color: white;
+    font-size: 30px;
+    font-weight: 100;
+    color: #dedede;
+    margin-left: 25px;
+}
+.modal2 button.close:hover {
+    color: #c4c4c4;
+}
+.movie-selected {
+    display: flex;
+    justify-content: start;
+    flex-direction: column;
+    width: 300px;
+    height: 100%;
+    margin-top: 0;
+    margin-bottom: auto;
+}
+.movie-selected img{
+    width: 100%;
+}
+h2#rate::before {
+    content: 'P';
+}
+h2#rate::after {
+    content: '.00';
+}
+.ticket-container form {
+    width: 400px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+}
+.ticket-container .movie-details2 {
+    max-width: 100%;
+    height: 100%;
+    padding: 0 30px;
+    margin: 0;
+}
+.date-time {
+    width: 100%;
+}
+.date {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.date label {
+    font-family: Montserrat;
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--accent);
+}
+/* time radio button */
+h5.ticket {
+    display: block;
+    margin: 5px 0;
+    color: #000;
+}
+.time {
+	display: flex;
+    justify-content: start; 
+    align-items: center;
+	overflow: hidden;
+}
+.time input {
+	position: absolute !important;
+	clip: rect(0, 0, 0, 0);
+	height: 1px;
+	width: 1px;
+	border: 0;
+	overflow: hidden;
+}
+.time label {
+    border-radius: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+	background-color: var(--accentDark);
+    font-family: Montserrat;
+	color: rgba(0, 0, 0, 0.6);
+    width: 80px;
+    height: 50px;
+	font-size: 14px;
+	line-height: 1;
+	padding: 16px 16px;
+	margin-right: 10px;
+	border: 1px solid rgba(0, 0, 0, 0.2);
+	box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.3), 0 1px rgba(255, 255, 255, 0.1);
+	transition: all 0.1s ease-in-out;
+}
+.time label:hover {
+	cursor: pointer;
+}
+.time input:checked + label {
+	background-color: var(--accent);
+    color: #fff;
+	box-shadow: none;
+}
+
+/* Seating */
+.legend {
+    text-align: left;
+    margin-right: 15px;
+}
+.legend ul {
+    padding: 0;
+}
+.legend ul li {
+    list-style: none;
+    font-family: Montserrat;
+}
+.legend li::before {
+    content: "";
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    background-color: var(--available);
+    border-radius: 2px;
+    position: relative;
+    left: -5px;
+    top: 3px;
+}
+.legend li:last-child::before {
+    background-color: var(--taken);
+  }
+.seating {
+    width: 344px;
+}
+.screen {
+    height: 15px;
+    background-color: #e1cfba;
+    font-size: 12px;
+    text-align: center;
+    margin-top: 20px;
+}
+.seats {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 5px;
+}
+.seat {
+    box-sizing: unset;
+    font-family: Montserrat;
+    font-size: 12px;
+    margin: 2px;
+    padding: 5px;
+    background: var(--available);
+    color: white;
+    border-radius: 2px;
+    width: 19px;
+    text-align: center;
+    cursor: pointer;
+    transition: all .4s ease;
+}
+.taken {
+    background-color: var(--taken);
+}
+.clicked {
+    background-color: var(--accent);
+}
+
+.seat.aisle-right {
+    margin-right: 12px;
+}
+
+.seat.aisle-left {
+    margin-left: 12px;
+}
+
+.aisle-bottom {
+    margin-bottom: 12px;
+}
+
+/* Cart */
+h2#total::before {
+    content: 'P';
+}
+h2#total::after {
+    content: '.00';
+}
+.footer {
+    padding: 0 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+    align-items: end;
+    width: 100%;
+}
+.footer h2 {
+    margin-top: 10px;
+}
+.btn-navigation {
+    width: 100%;
+    height: 52px;
+    display: flex;
+    justify-content: space-between;
+    flex-direction: row;
+    align-items: start;
+    overflow-y: hidden;
+}
+.btn-navigation span {
+    width: 50%;
+    display: flex;
+    justify-content: space-between;
+    flex-direction: column;
+    align-items: center;
+    transition: all .4s ease;
+}
+.slide-up {
+    transform: translateY(-52px);
+}
+.footer input[type="submit"] {
+    border-radius: 5px;
+    border: solid 1px var(--accent);
+    font-family: Montserrat;
+    background-color: var(--accent);
+    color: #fff;
+    margin-top: 12px;
+    height: 40px;
+    width: 99%;
+}
+.footer input[type="submit"]:hover {
+    background-color: var(--accentHover);
+}
+.footer input[type="button"] {
+    border-radius: 5px;
+    border: solid 1px var(--accent);
+    font-family: Montserrat;
+    background-color: #fff;
+    color: var(--accent);
+    margin-top: 10px;
+    height: 40px;
+    width: 49%;
+}
+.footer span input[type="button"] {
+    border-radius: 5px;
+    border: solid 1px var(--accent);
+    font-family: Montserrat;
+    background-color: #fff;
+    color: var(--accent);
+    margin-top: 10px;
+    height: 40px;
+    width: 99%;
+}
+.footer input[type="button"]:hover {
+    background-color: #ffebeb;
+}
+/* Food */
+h4.header {
+    padding-left: 1rem;
+    font-family: Montserrat;
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--accent);
+}
+.foods {
+    display: grid;
+    place-items: center;
+    grid-column-gap: 1rem;
+    grid-row-gap: 2rem;
+    padding: 1rem;
+    max-width: 420px;
+    margin: 0 auto;
+    font-family: var(--font-sans);
+}
+.food {
+    width: 186px;
+    padding: 5px;
+    border-radius: 5px;
+    box-sizing: border-box;
+    box-shadow: 0 3px 7px rgba(0, 0, 0, .3);
+}
+.food-image img{
+    width: 100%;
+}
+.food-name {
+    color: #000;
+    font-weight: 800;
+    font-size: 14px;
+}
+.food-price {
+    font-weight: 400;
+    font-size: 25px;
+}
+.food-price::before {
+    content: 'P';
+}
+.food-price::after {
+    content: '.00';
+}
+
+
+/* Ticket Page */
+#ticket-modal.show {
+    visibility: visible;
+    opacity: 1;
+    transition: 0.5s;
+}
+#ticket-page-1 {
+    transition: all .4s ease;
+}
+#ticket-page-2 {
+/*     visibility: hidden;
+    opacity: 0; */
+    width: 400px;
+    padding: 0;
+    height: 507px;
+    overflow: scroll;
+    overflow-x: hidden;
+    transition: all .4s ease;
+}
+#ticket-page-2::-webkit-scrollbar {
+    display: none;
+}
+
+.details-slider {
+    /* width: 100%; */
+    transform: translateX(26%);
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: start;
+    overflow-x: hidden;
+    /* border: dashed red 1px; */
+}
+
+.fade-out {
+    transform: translateX(-410px);
+}
+.opacity0 {
+    opacity: 0;
+}
+/* .fade-in {
+    visibility: visible;
+    opacity: 1;
+    transition: all .4s ease;
+} */
+
+@media only screen and (max-width: 999px) {
+    .ticket-container {
+        flex-direction: column;
+        width: 100vw;
+        height: 100vh;
+        padding: 5px;
+        padding-bottom: 90px;
+        overflow: scroll;
+        overflow-x: hidden;
+    }
+    .modal2 {
+        top: 60%;
+    }
+    .modal2 button.close {
+        top: 2%;
+        left: -2%;
+    }
+    .movie-details2 {
+        padding: 20px;
+        width: 100%;
+    }
+    #ticket-page-2.movie-details2 {
+        width: 100%;
+        padding: 0 100px;
+    }
+    .movie-selected {
+        margin-top: 17rem;
+        width: 90%;
+    }
+    .movie-poster {
+        display: none;
+    }
+    .seating {
+        margin: 0 auto;
+    }
+}
+@media (min-width: 420px) {
+    .foods {
+        grid-template-columns: repeat(2, 1fr);
+   }
+   #ticket-page-2.movie-details2 {
+    width: 100%;
+    padding: 0;
+    }
+}

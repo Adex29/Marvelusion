@@ -1,0 +1,186 @@
+body {
+	margin: 0;
+}
+
+/* *:not(.navigation *, body, html) {
+	border: dashed red 1px;
+} */
+
+h1 {
+	font-family: var(--mainFont);
+}
+.container {
+	margin: 0 auto;
+	margin-top: 70px;
+	padding-top: 70px;
+	max-width: 1238px;
+}
+.container .header {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	padding: 30px 0;
+	border-radius: 5px;
+	background-color: #f4f4f4;
+}	
+.header .image {
+	min-height: 120px;
+	min-width: 120px;
+	border-radius: 50%;
+	background-size: cover;
+}
+.header .content {
+	max-width: 800px;
+	margin-left: 30px;
+}
+.content h3, .content h5 {
+	font-family: var(--mainFont);
+	margin: 0;
+}
+.content h3 {
+	font-size: 36px;
+	color: var(--accent);
+}
+.content h5 {
+	color: #7d7d7d;
+	font-weight: 400;
+	margin-bottom: 10px;
+}
+.content .edit {
+	cursor: pointer;
+	color: #fff;
+	padding: 8px 26px;
+	background-color: var(--accent);
+	border: none;
+	border-radius: 3px;
+}
+.content .edit:hover {
+	background-color: var(--accentHover);
+}
+.container .body {
+	margin-top: 15px;
+	border-radius: 5px;
+}
+
+.body .tickets {
+	background-color: #f4f4f4;
+	border-radius: 5px;
+	display: grid;
+    place-items: center;
+    /* grid-gap: 1rem; */
+    grid-column-gap: 2rem;
+    grid-row-gap: 2rem;
+    padding: 1rem;
+    max-width: 1360px;
+    margin: 0 auto;
+    font-family: var(--font-sans);
+}
+@media (min-width: 836px) {
+    .tickets {
+        grid-template-columns: repeat(2, 1fr);
+   }
+}
+@media (min-width: 1238px) {
+    .tickets {
+        grid-template-columns: repeat(3, 1fr);
+   }
+}
+/* @media (min-width: 1360px) {
+    .tickets {
+        grid-template-columns: repeat(4, 1fr);
+   }
+} */
+
+.ticket {
+	cursor: pointer;
+	position: relative;
+	display: flex;
+	justify-content: start;
+	align-items: start;
+	height: 220px;
+	width: 370px;
+	background-color: #fff;
+	border-radius: 5px;
+	font-family: var(--mainFont);
+	background-size: cover;	
+	box-shadow: 0px 3px 15px rgba(0, 0, 0, 0.5);
+	transition: transform .25s ease;
+}
+.ticket:hover {
+	transform: scale(1.05);
+}
+.ticket::before {
+	content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+	width: calc(70% + 12px);
+    background: rgba(0, 0, 0, 0.8);
+	border-radius: 5px 0 0 5px;
+}
+.details, .price, .barcode {
+	height: 100%
+}
+.details {
+	position: relative;
+	width: 70%;
+	padding: 20px;
+	border-radius: 5px 0 0 5px;
+	color: #fff;
+}
+.details h2 {
+	color: var(--accent);
+	font-weight: 800;
+	margin-top: 0;
+}
+.price {
+	width: 5%;
+	background-color: var(--accent);
+}
+.barcode {
+	width: 25%;
+	background-color: var(--mainColor);
+	border-radius: 0 5px 5px 0;
+}
+.ticket .row {
+	margin-bottom: 10px;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	font-size: 14px;
+}
+.ticket .row2 {
+	display: flex;
+	flex-direction: column;
+	font-size: 12px;
+}
+.ticket .group {
+	display: flex;
+	flex-direction: column;
+}
+.data {
+	font-size: 13px;
+	color: #ffb9b9;
+}
+.food {
+	margin-top: 5px;
+}
+.foods-list {
+	display: flex;
+	flex-direction: column;
+}
+.barcode {
+	position: relative;
+}
+.barcode .barcode-content {
+	top: 78px;
+	left: -50px;
+	position: absolute;
+	font-family: Barcode;
+	transform: rotate(-90deg);
+	color: #fff;
+	font-size: 60px;
+}
+
